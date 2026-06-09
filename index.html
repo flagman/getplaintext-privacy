@@ -6,58 +6,210 @@
   <title>Privacy Policy — Get Plain Text</title>
   <style>
     :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
     body {
       font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 48px 24px 96px;
-      color: #1d1d1f;
-      background: #fff;
+      max-width: 720px; margin: 0 auto; padding: 32px 24px 96px;
+      color: #1d1d1f; background: #fff;
     }
     h1 { font-size: 2rem; margin-bottom: .25em; }
     h2 { font-size: 1.25rem; margin-top: 2em; }
     .updated { color: #6e6e73; font-size: .9rem; margin-top: 0; }
-    a { color: #0066cc; }
     .lead { font-size: 1.1rem; }
+    a { color: #0066cc; }
     footer { margin-top: 3em; color: #6e6e73; font-size: .85rem; border-top: 1px solid #d2d2d7; padding-top: 1.5em; }
+    .langbar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .langbar select {
+      font: inherit; font-size: .9rem; padding: 5px 8px; border-radius: 8px;
+      border: 1px solid #d2d2d7; background: #f5f5f7; color: inherit;
+    }
     @media (prefers-color-scheme: dark) {
       body { color: #f5f5f7; background: #1d1d1f; }
       .updated, footer { color: #a1a1a6; }
       a { color: #2997ff; }
       footer { border-color: #424245; }
+      .langbar select { background: #2c2c2e; border-color: #424245; }
     }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy</h1>
-  <p class="updated">Get Plain Text · Last updated June 9, 2026</p>
+  <div class="langbar"><select id="lang" aria-label="Language"></select></div>
+  <main id="doc"></main>
 
-  <p class="lead">Get Plain Text is built to respect your privacy completely. It does not collect, store, or transmit any personal data — period.</p>
+  <noscript>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Get Plain Text · Last updated 9 June 2026</p>
+    <p class="lead">Get Plain Text is built to respect your privacy completely. It does not collect, store, or transmit any personal data.</p>
+    <h2>We don't collect your data</h2>
+    <p>Get Plain Text contains no analytics, no tracking, no telemetry, and no third-party SDKs. The app does not send any information about you or your device anywhere.</p>
+    <h2>Your clipboard stays on your Mac</h2>
+    <p>To remove formatting, the app reads and rewrites your clipboard entirely on your device. Your clipboard content is never transmitted, stored, or shared.</p>
+    <h2>In-app purchases (Tip Jar)</h2>
+    <p>If you choose to leave a tip, the purchase is processed entirely by Apple through the App Store. We never receive your payment details, your Apple Account, or any personal information.</p>
+    <h2>No accounts, no ads</h2>
+    <p>Get Plain Text has no user accounts and integrates no advertising or data-broker services.</p>
+    <h2>Contact</h2>
+    <p>Questions about your privacy? Reach us at <a href="mailto:support@zipzapmac.com">support@zipzapmac.com</a>.</p>
+    <footer>© 2026 ZipZapMac</footer>
+  </noscript>
 
-  <h2>We don't collect your data</h2>
-  <p>Get Plain Text contains <strong>no analytics, no tracking, no telemetry, and no third‑party SDKs</strong>. The app does not “phone home,” create user profiles, or send any information about you or your device anywhere.</p>
+  <script>
+  var LINKS = '<a href="mailto:support@zipzapmac.com">support@zipzapmac.com</a> · <a href="https://zipzapmac.com/support/GetPlainText">zipzapmac.com/support</a>';
+  var ORDER = ['en','zh','nl','fr','de','it','ja','ko','ru','es'];
+  var T = {
+    en: { nm:'English', title:'Privacy Policy', updated:'Get Plain Text · Last updated 9 June 2026',
+      lead:'Get Plain Text is built to respect your privacy completely. It does not collect, store, or transmit any personal data.',
+      s:[
+        ['We don’t collect your data','Get Plain Text contains no analytics, no tracking, no telemetry, and no third-party SDKs. The app does not send any information about you or your device anywhere.'],
+        ['Your clipboard stays on your Mac','To remove formatting, the app reads and rewrites your clipboard entirely on your device. Your clipboard content is never transmitted, stored, or shared.'],
+        ['In-app purchases (Tip Jar)','If you choose to leave a tip, the purchase is processed entirely by Apple through the App Store. We never receive your payment details, your Apple Account, or any personal information. That transaction is governed by Apple’s Privacy Policy.'],
+        ['No accounts, no ads','Get Plain Text has no user accounts and integrates no advertising or data-broker services.'],
+        ['External links','The app may open links in your browser, such as the App Store page or our support page. Those websites are governed by their own privacy policies.'],
+        ['Children’s privacy','The app collects no data from anyone, including children.'],
+        ['Changes to this policy','If this policy changes, the updated version will be posted on this page with a new date.']
+      ], contactH:'Contact', contactLead:'Questions about your privacy? Reach us at:', footer:'© 2026 ZipZapMac' },
 
-  <h2>Your clipboard stays on your Mac</h2>
-  <p>To remove formatting, the app reads and rewrites your clipboard (pasteboard) entirely <strong>on your device</strong>. Your clipboard content is never transmitted, stored, logged, or shared with us or anyone else.</p>
+    ru: { nm:'Русский', title:'Политика конфиденциальности', updated:'Get Plain Text · Обновлено 9 июня 2026',
+      lead:'Get Plain Text создан так, чтобы полностью уважать вашу конфиденциальность. Приложение не собирает, не хранит и не передаёт никаких персональных данных.',
+      s:[
+        ['Мы не собираем ваши данные','В Get Plain Text нет аналитики, отслеживания, телеметрии и сторонних SDK. Приложение не отправляет никакой информации о вас или вашем устройстве.'],
+        ['Буфер обмена остаётся на вашем Mac','Чтобы убрать форматирование, приложение читает и перезаписывает буфер обмена полностью на вашем устройстве. Содержимое буфера никогда не передаётся, не сохраняется и не передаётся третьим лицам.'],
+        ['Встроенные покупки (Tip Jar)','Если вы решите оставить чаевые, покупка полностью обрабатывается Apple через App Store. Мы никогда не получаем данные вашей оплаты, ваш Apple Account или какую-либо персональную информацию. Эта операция регулируется Политикой конфиденциальности Apple.'],
+        ['Нет аккаунтов, нет рекламы','В Get Plain Text нет учётных записей и не подключены рекламные сервисы или брокеры данных.'],
+        ['Внешние ссылки','Приложение может открывать ссылки в вашем браузере (например, страницу в App Store или страницу поддержки). Эти сайты регулируются собственными политиками конфиденциальности.'],
+        ['Конфиденциальность детей','Приложение не собирает данные ни у кого, включая детей.'],
+        ['Изменения в политике','Если эта политика изменится, обновлённая версия будет опубликована на этой странице с новой датой.']
+      ], contactH:'Контакты', contactLead:'Вопросы о конфиденциальности? Напишите нам:', footer:'© 2026 ZipZapMac' },
 
-  <h2>In‑app purchases (Tip Jar)</h2>
-  <p>If you choose to leave a tip, the purchase is processed entirely by Apple through the App Store. We never see or receive your payment details, your Apple Account, or any personal information. That transaction is governed by <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>.</p>
+    de: { nm:'Deutsch', title:'Datenschutzerklärung', updated:'Get Plain Text · Zuletzt aktualisiert am 9. Juni 2026',
+      lead:'Get Plain Text wurde entwickelt, um Ihre Privatsphäre vollständig zu respektieren. Die App sammelt, speichert und übermittelt keinerlei personenbezogene Daten.',
+      s:[
+        ['Wir erheben keine Daten','Get Plain Text enthält keine Analyse-, Tracking- oder Telemetriefunktionen und keine SDKs von Drittanbietern. Die App sendet keine Informationen über Sie oder Ihr Gerät an Dritte.'],
+        ['Ihre Zwischenablage bleibt auf Ihrem Mac','Zum Entfernen der Formatierung liest und überschreibt die App Ihre Zwischenablage vollständig auf Ihrem Gerät. Der Inhalt Ihrer Zwischenablage wird niemals übertragen, gespeichert oder weitergegeben.'],
+        ['In-App-Käufe (Tip Jar)','Wenn Sie ein Trinkgeld geben möchten, wird der Kauf vollständig von Apple über den App Store abgewickelt. Wir erhalten niemals Ihre Zahlungsdaten, Ihren Apple-Account oder personenbezogene Daten. Diese Transaktion unterliegt der Datenschutzerklärung von Apple.'],
+        ['Keine Konten, keine Werbung','Get Plain Text hat keine Benutzerkonten und bindet keine Werbe- oder Datenhändlerdienste ein.'],
+        ['Externe Links','Die App kann Links in Ihrem Browser öffnen, etwa die App-Store-Seite oder unsere Support-Seite. Für diese Websites gelten deren eigene Datenschutzerklärungen.'],
+        ['Datenschutz für Kinder','Die App erhebt von niemandem Daten, auch nicht von Kindern.'],
+        ['Änderungen dieser Erklärung','Wenn sich diese Erklärung ändert, wird die aktualisierte Fassung mit neuem Datum auf dieser Seite veröffentlicht.']
+      ], contactH:'Kontakt', contactLead:'Fragen zum Datenschutz? Schreiben Sie uns:', footer:'© 2026 ZipZapMac' },
 
-  <h2>No accounts, no ads</h2>
-  <p>Get Plain Text has no user accounts and integrates no advertising or data‑broker services.</p>
+    fr: { nm:'Français', title:'Politique de confidentialité', updated:'Get Plain Text · Dernière mise à jour le 9 juin 2026',
+      lead:'Get Plain Text est conçu pour respecter pleinement votre vie privée. L’application ne collecte, ne stocke ni ne transmet aucune donnée personnelle.',
+      s:[
+        ['Nous ne collectons aucune donnée','Get Plain Text ne contient aucun outil d’analyse, de suivi ou de télémétrie, ni aucun SDK tiers. L’application n’envoie aucune information vous concernant ou concernant votre appareil.'],
+        ['Votre presse-papiers reste sur votre Mac','Pour supprimer la mise en forme, l’application lit et réécrit votre presse-papiers entièrement sur votre appareil. Le contenu de votre presse-papiers n’est jamais transmis, stocké ni partagé.'],
+        ['Achats intégrés (Tip Jar)','Si vous choisissez de laisser un pourboire, l’achat est entièrement traité par Apple via l’App Store. Nous ne recevons jamais vos informations de paiement, votre compte Apple ni aucune donnée personnelle. Cette transaction est régie par la politique de confidentialité d’Apple.'],
+        ['Aucun compte, aucune publicité','Get Plain Text n’a pas de comptes utilisateurs et n’intègre aucun service publicitaire ni courtier de données.'],
+        ['Liens externes','L’application peut ouvrir des liens dans votre navigateur, comme la page App Store ou notre page d’assistance. Ces sites sont régis par leurs propres politiques de confidentialité.'],
+        ['Confidentialité des enfants','L’application ne collecte aucune donnée auprès de quiconque, y compris les enfants.'],
+        ['Modifications de cette politique','Si cette politique change, la version mise à jour sera publiée sur cette page avec une nouvelle date.']
+      ], contactH:'Contact', contactLead:'Des questions sur votre confidentialité ? Écrivez-nous :', footer:'© 2026 ZipZapMac' },
 
-  <h2>External links</h2>
-  <p>The app may open links in your browser (for example, the App Store page or our support page). Those websites are governed by their own privacy policies.</p>
+    es: { nm:'Español', title:'Política de privacidad', updated:'Get Plain Text · Última actualización: 9 de junio de 2026',
+      lead:'Get Plain Text está diseñado para respetar por completo tu privacidad. La aplicación no recopila, almacena ni transmite ningún dato personal.',
+      s:[
+        ['No recopilamos tus datos','Get Plain Text no incluye análisis, seguimiento, telemetría ni SDK de terceros. La aplicación no envía ninguna información sobre ti o tu dispositivo a ningún sitio.'],
+        ['Tu portapapeles permanece en tu Mac','Para eliminar el formato, la aplicación lee y reescribe tu portapapeles íntegramente en tu dispositivo. El contenido de tu portapapeles nunca se transmite, almacena ni comparte.'],
+        ['Compras dentro de la app (Tip Jar)','Si decides dejar una propina, la compra la procesa íntegramente Apple a través del App Store. Nunca recibimos tus datos de pago, tu cuenta de Apple ni información personal alguna. Esa transacción se rige por la Política de privacidad de Apple.'],
+        ['Sin cuentas, sin anuncios','Get Plain Text no tiene cuentas de usuario ni integra servicios de publicidad o intermediarios de datos.'],
+        ['Enlaces externos','La aplicación puede abrir enlaces en tu navegador, como la página del App Store o nuestra página de soporte. Esos sitios se rigen por sus propias políticas de privacidad.'],
+        ['Privacidad de los menores','La aplicación no recopila datos de nadie, incluidos los menores.'],
+        ['Cambios en esta política','Si esta política cambia, la versión actualizada se publicará en esta página con una nueva fecha.']
+      ], contactH:'Contacto', contactLead:'¿Preguntas sobre tu privacidad? Escríbenos:', footer:'© 2026 ZipZapMac' },
 
-  <h2>Children’s privacy</h2>
-  <p>The app collects no data from anyone, including children.</p>
+    it: { nm:'Italiano', title:'Informativa sulla privacy', updated:'Get Plain Text · Ultimo aggiornamento 9 giugno 2026',
+      lead:'Get Plain Text è progettato per rispettare pienamente la tua privacy. L’app non raccoglie, non memorizza e non trasmette alcun dato personale.',
+      s:[
+        ['Non raccogliamo i tuoi dati','Get Plain Text non contiene strumenti di analisi, tracciamento o telemetria, né SDK di terze parti. L’app non invia alcuna informazione su di te o sul tuo dispositivo.'],
+        ['I tuoi appunti restano sul tuo Mac','Per rimuovere la formattazione, l’app legge e riscrive gli appunti interamente sul tuo dispositivo. Il contenuto degli appunti non viene mai trasmesso, memorizzato o condiviso.'],
+        ['Acquisti in-app (Tip Jar)','Se decidi di lasciare una mancia, l’acquisto è gestito interamente da Apple tramite l’App Store. Non riceviamo mai i tuoi dati di pagamento, il tuo Account Apple o informazioni personali. Tale transazione è regolata dall’Informativa sulla privacy di Apple.'],
+        ['Nessun account, nessuna pubblicità','Get Plain Text non ha account utente e non integra servizi pubblicitari o broker di dati.'],
+        ['Link esterni','L’app può aprire link nel browser, come la pagina dell’App Store o la nostra pagina di supporto. Tali siti sono regolati dalle proprie informative sulla privacy.'],
+        ['Privacy dei minori','L’app non raccoglie dati da nessuno, minori inclusi.'],
+        ['Modifiche a questa informativa','Se questa informativa cambia, la versione aggiornata sarà pubblicata su questa pagina con una nuova data.']
+      ], contactH:'Contatti', contactLead:'Domande sulla tua privacy? Scrivici:', footer:'© 2026 ZipZapMac' },
 
-  <h2>Changes to this policy</h2>
-  <p>If this policy changes, the updated version will be posted on this page with a new date.</p>
+    nl: { nm:'Nederlands', title:'Privacybeleid', updated:'Get Plain Text · Laatst bijgewerkt op 9 juni 2026',
+      lead:'Get Plain Text is gebouwd om je privacy volledig te respecteren. De app verzamelt, bewaart of verzendt geen enkele persoonlijke gegevens.',
+      s:[
+        ['We verzamelen je gegevens niet','Get Plain Text bevat geen analyse, tracking of telemetrie en geen SDK’s van derden. De app verstuurt geen informatie over jou of je apparaat.'],
+        ['Je klembord blijft op je Mac','Om opmaak te verwijderen leest en herschrijft de app je klembord volledig op je apparaat. De inhoud van je klembord wordt nooit verzonden, opgeslagen of gedeeld.'],
+        ['In-app-aankopen (Tip Jar)','Als je een fooi wilt geven, wordt de aankoop volledig door Apple via de App Store verwerkt. Wij ontvangen nooit je betaalgegevens, je Apple-account of enige persoonlijke informatie. Die transactie valt onder het privacybeleid van Apple.'],
+        ['Geen accounts, geen advertenties','Get Plain Text heeft geen gebruikersaccounts en integreert geen advertentie- of datahandelaarsdiensten.'],
+        ['Externe links','De app kan links in je browser openen, zoals de App Store-pagina of onze ondersteuningspagina. Voor die websites geldt hun eigen privacybeleid.'],
+        ['Privacy van kinderen','De app verzamelt van niemand gegevens, ook niet van kinderen.'],
+        ['Wijzigingen in dit beleid','Als dit beleid verandert, wordt de bijgewerkte versie met een nieuwe datum op deze pagina geplaatst.']
+      ], contactH:'Contact', contactLead:'Vragen over je privacy? Mail ons:', footer:'© 2026 ZipZapMac' },
 
-  <h2>Contact</h2>
-  <p>Questions about your privacy? Reach us at <a href="mailto:support@zipzapmac.com">support@zipzapmac.com</a> or via <a href="https://zipzapmac.com/support/GetPlainText">zipzapmac.com/support</a>.</p>
+    zh: { nm:'简体中文', title:'隐私政策', updated:'Get Plain Text · 最后更新于 2026 年 6 月 9 日',
+      lead:'Get Plain Text 在设计上完全尊重您的隐私。本应用不收集、不存储、也不传输任何个人数据。',
+      s:[
+        ['我们不收集您的数据','Get Plain Text 不包含任何分析、跟踪或遥测功能，也不含任何第三方 SDK。应用不会将有关您或您设备的任何信息发送到任何地方。'],
+        ['您的剪贴板留在您的 Mac 上','为了清除格式，应用完全在您的设备上读取并重写剪贴板内容。您的剪贴板内容绝不会被传输、存储或共享。'],
+        ['应用内购买（打赏 Tip Jar）','如果您选择打赏，购买将完全由 Apple 通过 App Store 处理。我们绝不会获得您的付款信息、Apple 账户或任何个人信息。该交易受 Apple 隐私政策约束。'],
+        ['无账户、无广告','Get Plain Text 没有用户账户，也未集成任何广告或数据中介服务。'],
+        ['外部链接','应用可能会在您的浏览器中打开链接，例如 App Store 页面或我们的支持页面。这些网站受其各自的隐私政策约束。'],
+        ['儿童隐私','本应用不收集任何人的数据，包括儿童。'],
+        ['本政策的变更','如果本政策发生变更，更新后的版本将连同新日期发布在本页面上。']
+      ], contactH:'联系我们', contactLead:'对隐私有疑问？请联系我们：', footer:'© 2026 ZipZapMac' },
 
-  <footer>© 2026 ZipZapMac. Get Plain Text is a trademark of its respective owner.</footer>
+    ja: { nm:'日本語', title:'プライバシーポリシー', updated:'Get Plain Text · 最終更新日 2026年6月9日',
+      lead:'Get Plain Text は、あなたのプライバシーを完全に尊重するよう作られています。本アプリは個人データを一切収集・保存・送信しません。',
+      s:[
+        ['データを収集しません','Get Plain Text には分析・トラッキング・テレメトリ機能や第三者製 SDK は一切含まれていません。アプリがあなたや端末に関する情報をどこかに送信することはありません。'],
+        ['クリップボードはあなたの Mac に留まります','書式を削除するため、アプリはあなたの端末上でのみクリップボードを読み取り、書き換えます。クリップボードの内容が送信・保存・共有されることは決してありません。'],
+        ['アプリ内課金（Tip Jar）','チップを送る場合、購入はすべて Apple により App Store を通じて処理されます。当方があなたの支払い情報、Apple アカウント、その他の個人情報を受け取ることは一切ありません。この取引は Apple のプライバシーポリシーに従います。'],
+        ['アカウントも広告もありません','Get Plain Text にはユーザーアカウントがなく、広告やデータブローカーのサービスも組み込まれていません。'],
+        ['外部リンク','アプリは App Store ページやサポートページなどのリンクをブラウザで開くことがあります。これらのサイトには各サイトのプライバシーポリシーが適用されます。'],
+        ['子どものプライバシー','本アプリは、子どもを含め、誰からもデータを収集しません。'],
+        ['本ポリシーの変更','本ポリシーが変更された場合、更新版が新しい日付とともにこのページに掲載されます。']
+      ], contactH:'お問い合わせ', contactLead:'プライバシーに関するご質問はこちらまで：', footer:'© 2026 ZipZapMac' },
+
+    ko: { nm:'한국어', title:'개인정보 처리방침', updated:'Get Plain Text · 최종 업데이트 2026년 6월 9일',
+      lead:'Get Plain Text는 사용자의 개인정보를 완전히 존중하도록 만들어졌습니다. 이 앱은 어떠한 개인정보도 수집, 저장 또는 전송하지 않습니다.',
+      s:[
+        ['데이터를 수집하지 않습니다','Get Plain Text에는 분석, 추적, 텔레메트리 기능이나 서드파티 SDK가 전혀 없습니다. 앱은 사용자나 기기에 관한 어떠한 정보도 외부로 전송하지 않습니다.'],
+        ['클립보드는 사용자의 Mac에 머물러 있습니다','서식을 제거하기 위해 앱은 사용자의 기기에서만 클립보드를 읽고 다시 씁니다. 클립보드 내용은 전송, 저장 또는 공유되지 않습니다.'],
+        ['앱 내 구입 (Tip Jar)','후원을 남기기로 선택한 경우, 구입은 전적으로 Apple이 App Store를 통해 처리합니다. 당사는 사용자의 결제 정보, Apple 계정 또는 어떠한 개인정보도 받지 않습니다. 해당 거래는 Apple의 개인정보 처리방침을 따릅니다.'],
+        ['계정 없음, 광고 없음','Get Plain Text에는 사용자 계정이 없으며 광고나 데이터 브로커 서비스를 포함하지 않습니다.'],
+        ['외부 링크','앱은 App Store 페이지나 지원 페이지 등의 링크를 브라우저에서 열 수 있습니다. 해당 웹사이트에는 각자의 개인정보 처리방침이 적용됩니다.'],
+        ['아동의 개인정보','이 앱은 아동을 포함하여 누구의 데이터도 수집하지 않습니다.'],
+        ['본 방침의 변경','본 방침이 변경되면 업데이트된 버전이 새 날짜와 함께 이 페이지에 게시됩니다.']
+      ], contactH:'문의', contactLead:'개인정보에 관한 문의는 다음으로 연락해 주세요:', footer:'© 2026 ZipZapMac' }
+  };
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function render(code){
+    var t = T[code] || T.en;
+    document.documentElement.lang = code;
+    document.title = t.title + ' — Get Plain Text';
+    var h = '';
+    h += '<h1>'+esc(t.title)+'</h1>';
+    h += '<p class="updated">'+esc(t.updated)+'</p>';
+    h += '<p class="lead">'+esc(t.lead)+'</p>';
+    for (var i=0;i<t.s.length;i++){ h += '<h2>'+esc(t.s[i][0])+'</h2><p>'+esc(t.s[i][1])+'</p>'; }
+    h += '<h2>'+esc(t.contactH)+'</h2><p>'+esc(t.contactLead)+' '+LINKS+'</p>';
+    h += '<footer>'+esc(t.footer)+'</footer>';
+    document.getElementById('doc').innerHTML = h;
+    document.getElementById('lang').value = code;
+  }
+
+  function pick(){
+    try { var q = new URLSearchParams(location.search).get('lang'); if (q && T[q]) return q; } catch(e){}
+    var l = (navigator.language || 'en').slice(0,2).toLowerCase();
+    return T[l] ? l : 'en';
+  }
+
+  (function init(){
+    var sel = document.getElementById('lang');
+    for (var i=0;i<ORDER.length;i++){
+      var c = ORDER[i], o = document.createElement('option');
+      o.value = c; o.textContent = T[c].nm; sel.appendChild(o);
+    }
+    sel.addEventListener('change', function(){ render(this.value); });
+    render(pick());
+  })();
+  </script>
 </body>
 </html>
